@@ -1,4 +1,4 @@
-#######################################################
+#########################################################################################################
 # PARAMETRIZACIÓN CON OPTUNA — ejecución de UNA variante en su propio proceso
 #
 # Parametrización.ipynb lanza un proceso por variante (estudios independientes, un .db por
@@ -7,26 +7,27 @@
 #
 # Por qué procesos y no hilos: solution_encoding.OBJ_FUNCTION_CALLS es un contador global
 # (cuota exacta de llamadas) y redirect_stdout también es global al proceso.
-#######################################################
+#########################################################################################################
 
-import os
-
+##################
+# Librerias
+##################
+import os                                       # Llamadas al SO.
 # BLAS/OpenMP de un solo hilo por proceso: el paralelismo ya se hace entre variantes.
 # Debe fijarse ANTES de importar numpy (en el proceso hijo se importa este módulo primero).
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ.setdefault(_v, "1")
 
-import io
-import sys
-import time
-import contextlib
-from pathlib import Path
-
-import numpy as np
-import optuna
+import io                                       # Entradas y salidas.
+import time                                     # Monitoreo de tiempos de ejecución.
+import contextlib                               # Silenciado de prints.
+from pathlib import Path                        # Manejo simple de directorio de archivos.
+import numpy as np                              # Operaciones matemáticas eficientes.
+import optuna                                   # Interface y Sampler de parametrización.
 from optuna.samplers import TPESampler
 
-import solution_encoding                                    # OBJ_FUNCTION_CALLS se lee/reinicia como solution_encoding.OBJ_FUNCTION_CALLS.
+# Elementos de los NSGA-II implementados.
+import solution_encoding
 from solution_encoding import load_distance_matrix
 from LS import build_neighborhood_matrix
 from nsga2 import run_nsga2
@@ -36,13 +37,14 @@ from nsga2_variants_bio import run_nsga2_PNS, run_nsga2_DBS, run_nsga2_MPS, DBS_
 ############################
 # Constantes del experimento (según la tabla de parametrización)
 ############################
-DATASETS                 = ("A1", "A2")                  # Datasets de parametrización (prefijo A).
-K                        = 4                             # Medoides por solución.
+DATASETS                 = ("A1", "A2")                  # Datasets de parametrización (prefijo A) - Detalles en Preprocesamiento.ipynb.
+K                        = 4                             # Medoides por solución (4 clusters).
 MAX_OBJ_FUNCTION_CALLS   = 400_000                       # Presupuesto POR ejecución y POR dataset.
 PERCENTILES_NEIGHBORHOOD = range(10, 36)                 # Percentil de M_V para `neighborhood`: [10, 35].
 MV_OPCIONES              = ("GE", "BI", "BOTH")          # Matrices que pueden definir M_V (vecindario de MOLS).
 MOLS_MODES               = ("large", "narrow")           # Criterio de aceptación de MOLS: L-MOLS / N-MOLS.
 
+# Variantes del NSGA-II con búsqueda local.
 FUNCIONES_OPTUNA = {
     "NSGA2":        run_nsga2,
     "NSGA2_PLS":    run_nsga2_PLS,
@@ -157,9 +159,9 @@ def objective(trial: optuna.Trial, variante: str, datos: dict, seeds_param: list
     hvs = []
 
     for nombre, ds in datos.items():
-        solution_encoding.OBJ_FUNCTION_CALLS = 0            # Reinicio obligatorio: el presupuesto NO se comparte entre datasets.
+        solution_encoding.OBJ_FUNCTION_CALLS = 0
         t0 = time.time()
-        with contextlib.redirect_stdout(io.StringIO()):     # Se silencia el print por generación.
+        with contextlib.redirect_stdout(io.StringIO()):
             resultado = FUNCIONES_OPTUNA[variante](**_kwargs_variante(variante, cfg, ds, semilla, max_calls))
 
         hv = resultado["history_hv_f1"]

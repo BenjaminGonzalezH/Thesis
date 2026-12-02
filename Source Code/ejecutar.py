@@ -6,15 +6,18 @@
 # historial; el CSV lo escribe solo el proceso padre (sin escrituras concurrentes).
 #######################################################
 
-import io
-import json
-import time
-import contextlib
-from datetime import datetime
-from pathlib import Path
+########################
+# Librerias
+########################
+import io                                                   # Administración de entradas y salidas
+import json                                                 # Lectura de archivos JSON.
+import time                                                 # Verificar tiempos de ejecución.
+import contextlib                                           # Silenciar prints.
+from datetime import datetime                               # Fechas en formato datetime.
+from pathlib import Path                                    # Administración universal de directorio.
+import numpy as np                                          # Operaciones matemáticas eficientes.
 
-import numpy as np
-
+# Importación de código propio.
 import solution_encoding                                    # OBJ_FUNCTION_CALLS es global POR PROCESO (spawn): no se comparte entre workers.
 from solution_encoding import load_distance_matrix
 from LS import build_neighborhood_matrix

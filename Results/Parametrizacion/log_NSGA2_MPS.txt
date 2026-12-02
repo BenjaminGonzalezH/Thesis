@@ -49,3 +49,6 @@
 18:42:47 trial  47 -> HV F0 = 14286.5121 (3.0 min) {'pop_size': 223, 'crossover_prob': 0.88, 'mutation_prob': 0.03, 'L': 26, 'q_pct': 4}
 18:47:14 trial  48 -> HV F0 = 14290.7061 (4.4 min) {'pop_size': 227, 'crossover_prob': 0.8400000000000001, 'mutation_prob': 0.03, 'L': 29, 'q_pct': 4}
 18:50:31 trial  49 -> HV F0 = 14285.7757 (3.3 min) {'pop_size': 205, 'crossover_prob': 0.8700000000000001, 'mutation_prob': 0.02, 'L': 34, 'q_pct': 4}
+00:39:37 NSGA2_MPS: 50 completados, 0 pendientes (total 50)
+00:40:39 NSGA2_MPS: 50 completados, 0 pendientes (total 50)
+00:44:11 NSGA2_MPS: 50 completados, 0 pendientes (total 50)
