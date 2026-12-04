@@ -1,5 +1,0 @@
-14:50:16 NSGA2_MOPR: 50 completados, 0 pendientes (total 50)
-17:22:26 NSGA2_MOPR: 50 completados, 0 pendientes (total 50)
-00:39:37 NSGA2_MOPR: 50 completados, 0 pendientes (total 50)
-00:40:39 NSGA2_MOPR: 50 completados, 0 pendientes (total 50)
-00:44:11 NSGA2_MOPR: 50 completados, 0 pendientes (total 50)
