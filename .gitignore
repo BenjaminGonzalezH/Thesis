@@ -2,5 +2,4 @@
 *.gaf
 *.tsv
 *stable_id_event.txt
-*.html
 *.npz

@@ -38,7 +38,7 @@ from nsga2_variants_bio import run_nsga2_PNS, run_nsga2_DBS, run_nsga2_MPS, DBS_
 # Constantes del experimento (según la tabla de parametrización)
 ############################
 DATASETS                 = ("A1", "A2")                  # Datasets de parametrización (prefijo A) - Detalles en Preprocesamiento.ipynb.
-K                        = 4                             # Medoides por solución (4 clusters).
+K                        = 10                             # Medoides por solución (4 clusters).
 MAX_OBJ_FUNCTION_CALLS   = 400_000                       # Presupuesto POR ejecución y POR dataset.
 PERCENTILES_NEIGHBORHOOD = range(10, 36)                 # Percentil de M_V para `neighborhood`: [10, 35].
 MV_OPCIONES              = ("GE", "BI", "BOTH")          # Matrices que pueden definir M_V (vecindario de MOLS).
@@ -113,7 +113,7 @@ def _sugerir_configuracion(trial: optuna.Trial, variante: str) -> dict:
         cfg["mode"]                 = trial.suggest_categorical("mode", list(DBS_MODES))
         cfg["p_pct"]                = trial.suggest_int("p_pct", 5, 25)
     elif variante == "NSGA2_MPS":
-        cfg["L"]                    = trial.suggest_int("L", 10, 200)
+        cfg["L"]                    = trial.suggest_int("L", 100, 500, step=25)
         cfg["q_pct"]                = trial.suggest_int("q_pct", 1, 10)
     return cfg
 
