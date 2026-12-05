@@ -1,0 +1,69 @@
+{
+  "NSGA2_MOPR": {
+    "hv_f1": 249437.08501453983,
+    "parametros": {
+      "pop_size": 241,
+      "crossover_prob": 0.8300000000000001,
+      "mutation_prob": 0.05
+    }
+  },
+  "NSGA2_MOLS": {
+    "hv_f1": 249393.44758851276,
+    "parametros": {
+      "pop_size": 260,
+      "crossover_prob": 0.8300000000000001,
+      "mutation_prob": 0.02,
+      "M_v": "BOTH",
+      "mode": "large",
+      "mols_local_budget": 3000,
+      "neighborhood_pct": 31
+    }
+  },
+  "NSGA2_PLS": {
+    "hv_f1": 249470.53996294076,
+    "parametros": {
+      "pop_size": 298,
+      "crossover_prob": 0.88,
+      "mutation_prob": 0.05,
+      "pls_neighborhood": 0.05,
+      "pls_local_budget": 7500
+    }
+  },
+  "NSGA2_DBS": {
+    "hv_f1": 249478.17665773083,
+    "parametros": {
+      "pop_size": 257,
+      "crossover_prob": 0.88,
+      "mutation_prob": 0.02,
+      "mode": "expresion",
+      "p_pct": 19
+    }
+  },
+  "NSGA2_PNS": {
+    "hv_f1": 249466.77937212738,
+    "parametros": {
+      "pop_size": 205,
+      "crossover_prob": 0.8,
+      "mutation_prob": 0.04,
+      "nF": 1
+    }
+  },
+  "NSGA2_MPS": {
+    "hv_f1": 249415.06154785503,
+    "parametros": {
+      "pop_size": 212,
+      "crossover_prob": 0.88,
+      "mutation_prob": 0.01,
+      "L": 450,
+      "q_pct": 6
+    }
+  },
+  "NSGA2": {
+    "hv_f1": 249443.29437677696,
+    "parametros": {
+      "pop_size": 210,
+      "crossover_prob": 0.8200000000000001,
+      "mutation_prob": 0.05
+    }
+  }
+}

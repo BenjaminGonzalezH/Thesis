@@ -1,0 +1,3 @@
+01:22:37 NSGA2_MPS: 50 completados, 0 pendientes (total 50)
+02:40:41 NSGA2_MPS: 50 completados, 0 pendientes (total 50)
+10:26:01 NSGA2_MPS: 50 completados, 0 pendientes (total 50)

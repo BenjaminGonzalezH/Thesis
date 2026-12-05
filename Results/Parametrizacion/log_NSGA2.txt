@@ -1,0 +1,31 @@
+01:22:37 NSGA2: 22 completados, 28 pendientes (total 50)
+01:31:06 trial  23 -> HV F0 = 249384.4531 (8.5 min) {'pop_size': 266, 'crossover_prob': 0.8, 'mutation_prob': 0.03}
+01:38:08 trial  24 -> HV F0 = 249395.2026 (7.0 min) {'pop_size': 207, 'crossover_prob': 0.8300000000000001, 'mutation_prob': 0.04}
+01:44:59 trial  25 -> HV F0 = 249396.4405 (6.8 min) {'pop_size': 267, 'crossover_prob': 0.8400000000000001, 'mutation_prob': 0.03}
+01:51:58 trial  26 -> HV F0 = 249379.5378 (7.0 min) {'pop_size': 294, 'crossover_prob': 0.8, 'mutation_prob': 0.03}
+01:58:52 trial  27 -> HV F0 = 249380.0888 (6.9 min) {'pop_size': 285, 'crossover_prob': 0.8, 'mutation_prob': 0.04}
+02:05:54 trial  28 -> HV F0 = 249403.9608 (7.0 min) {'pop_size': 274, 'crossover_prob': 0.81, 'mutation_prob': 0.05}
+02:12:09 trial  29 -> HV F0 = 249405.7248 (6.2 min) {'pop_size': 188, 'crossover_prob': 0.8, 'mutation_prob': 0.05}
+02:18:55 trial  30 -> HV F0 = 249397.1992 (6.8 min) {'pop_size': 238, 'crossover_prob': 0.8300000000000001, 'mutation_prob': 0.05}
+02:25:34 trial  31 -> HV F0 = 249357.8059 (6.6 min) {'pop_size': 234, 'crossover_prob': 0.8200000000000001, 'mutation_prob': 0.03}
+02:32:29 trial  32 -> HV F0 = 249419.9184 (6.9 min) {'pop_size': 244, 'crossover_prob': 0.8200000000000001, 'mutation_prob': 0.05}
+02:40:48 NSGA2: 32 completados, 18 pendientes (total 50)
+02:47:08 trial  34 -> HV F0 = 249398.3098 (6.3 min) {'pop_size': 163, 'crossover_prob': 0.8200000000000001, 'mutation_prob': 0.05}
+02:53:28 trial  35 -> HV F0 = 249419.1733 (6.3 min) {'pop_size': 133, 'crossover_prob': 0.8500000000000001, 'mutation_prob': 0.05}
+02:59:52 trial  36 -> HV F0 = 249401.1403 (6.4 min) {'pop_size': 194, 'crossover_prob': 0.81, 'mutation_prob': 0.04}
+03:06:19 trial  37 -> HV F0 = 249417.4996 (6.5 min) {'pop_size': 256, 'crossover_prob': 0.8, 'mutation_prob': 0.05}
+03:12:40 trial  38 -> HV F0 = 249423.4781 (6.3 min) {'pop_size': 213, 'crossover_prob': 0.81, 'mutation_prob': 0.05}
+03:20:47 trial  39 -> HV F0 = 249420.0513 (8.1 min) {'pop_size': 228, 'crossover_prob': 0.81, 'mutation_prob': 0.04}
+03:29:40 trial  40 -> HV F0 = 249412.5535 (8.9 min) {'pop_size': 188, 'crossover_prob': 0.8400000000000001, 'mutation_prob': 0.05}
+03:37:34 trial  41 -> HV F0 = 249403.2590 (7.9 min) {'pop_size': 292, 'crossover_prob': 0.8200000000000001, 'mutation_prob': 0.03}
+03:45:29 trial  42 -> HV F0 = 249415.9899 (7.9 min) {'pop_size': 264, 'crossover_prob': 0.8300000000000001, 'mutation_prob': 0.05}
+03:54:42 trial  43 -> HV F0 = 249443.2944 (9.2 min) {'pop_size': 210, 'crossover_prob': 0.8200000000000001, 'mutation_prob': 0.05}
+04:03:44 trial  44 -> HV F0 = 249405.8324 (9.0 min) {'pop_size': 162, 'crossover_prob': 0.81, 'mutation_prob': 0.05}
+04:12:06 trial  45 -> HV F0 = 249400.3492 (8.4 min) {'pop_size': 220, 'crossover_prob': 0.8, 'mutation_prob': 0.05}
+10:26:07 NSGA2: 44 completados, 6 pendientes (total 50)
+10:33:54 trial  47 -> HV F0 = 249392.8314 (7.8 min) {'pop_size': 245, 'crossover_prob': 0.81, 'mutation_prob': 0.05}
+10:41:46 trial  48 -> HV F0 = 249408.2425 (7.9 min) {'pop_size': 244, 'crossover_prob': 0.81, 'mutation_prob': 0.04}
+10:48:57 trial  49 -> HV F0 = 249397.0527 (7.2 min) {'pop_size': 185, 'crossover_prob': 0.8200000000000001, 'mutation_prob': 0.05}
+10:56:03 trial  50 -> HV F0 = 249395.2365 (7.1 min) {'pop_size': 198, 'crossover_prob': 0.8200000000000001, 'mutation_prob': 0.04}
+11:03:59 trial  51 -> HV F0 = 249406.2337 (7.9 min) {'pop_size': 259, 'crossover_prob': 0.8, 'mutation_prob': 0.04}
+11:11:57 trial  52 -> HV F0 = 249398.8931 (8.0 min) {'pop_size': 278, 'crossover_prob': 0.8, 'mutation_prob': 0.05}
