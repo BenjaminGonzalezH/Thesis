@@ -4,7 +4,7 @@ agregan cada uno de los operadores de búsqueda local basados en información
 biológica como estrategia aplicada sobre el frente no dominado F0 de
 Rv = Pv ∪ Qv, antes de la selección de sobrevivientes.
 
-- run_nsga2_PNS : agrega Pareto-Neighborhood Search (escape por estancamiento: azar).
+- run_nsga2_PFNS : agrega Pareto-Front Neighborhood Search (escape por estancamiento: azar).
 - run_nsga2_DBS : agrega Discrepancy-Based Search (regímenes bio / no_discrepancy / expresion;
                    escape por estancamiento: azar).
 - run_nsga2_MPS : agrega Module-Participation Search (módulos de D_BI sub-representados en F0;
@@ -12,14 +12,14 @@ Rv = Pv ∪ Qv, antes de la selección de sobrevivientes.
                    escape por estancamiento: azar).
 
 Cada variante implementa su PROPIO NSGA-II (ciclo completo, sin interfaz
-compartida). En PNS y DBS, el operador se aplica una vez sobre cada solución de F0
+compartida). En PFNS y DBS, el operador se aplica una vez sobre cada solución de F0
 dentro de una misma generación (MPS se invoca una vez sobre todo F0). El resto del
 ciclo (selección por torneo, crossover, mutación, truncamiento por
 rank+crowding) es IDÉNTICO a run_nsga2 (nsga2.py). Ambas comparten la MISMA
 cuota global (solution_encoding.OBJ_FUNCTION_CALLS vs max_obj_function_calls)
 con los operadores, por lo que nunca se excede max_obj_function_calls.
 
-Este módulo también contiene los operadores PNS, DBS y MPS (con tope de
+Este módulo también contiene los operadores PFNS, DBS y MPS (con tope de
 cuota global opcional `max_obj_calls`), ya que las variantes dependen de ellos.
 """
 
@@ -37,7 +37,7 @@ from performance import hypervolume_f1
 from nsga2 import evaluate_population, compute_ranks_and_crowding, _ensure_unique
 
 #######################################################
-# MODULO PARETO-NEIGHBORHOOD SEARCH (PNS)
+# MODULO PARETO-FRONT NEIGHBORHOOD SEARCH (PFNS)
 # Para UN medoide z_k de la solución (al azar) se explora su vecindario Pareto:
 # los primeros nF frentes de no dominancia, sobre todo el dataset (sin los
 # medoides de C), respecto a la cercanía (D_GE, D_BI) a z_k. Cada candidata
@@ -119,7 +119,7 @@ def pareto_neighborhood_search(
     azar: bool = False,
 ) -> list[dict]:
     """
-    Pareto-Neighborhood Search (PNS): se elige UN medoide z_k de C al azar
+    Pareto-Front Neighborhood Search (PFNS): se elige UN medoide z_k de C al azar
     (análogo a PLS) y se evalúa su vecindario Pareto (primeros `nF` frentes
     respecto a (D_GE, D_BI) a z_k, excluyendo todos los medoides de C). Cada
     candidata c reemplaza a z_k y se reconstruye la partición completa.
@@ -145,7 +145,7 @@ def pareto_neighborhood_search(
         usa frentes de Pareto: es una muestra aleatoria sin reposición de genes
         fuera de C y fuera de los primeros nF frentes de z_k (aumenta la
         variabilidad de genes). Su tamaño es el del vecindario Pareto normal de
-        z_k (mismo gasto de cuota que PNS sin estancamiento).
+        z_k (mismo gasto de cuota que PFNS sin estancamiento).
 
     Retorna
     -------
@@ -180,7 +180,7 @@ def pareto_neighborhood_search(
         N_zk = _pareto_neighborhood(zk, ge_matrix, bi_matrix, excluir_mask, nF)
 
     if verbose:
-        print(f"[PNS] k={k}  z_k={zk}  |N(z_k)|={len(N_zk)}" + ("  (azar)" if azar else ""))
+        print(f"[PFNS] k={k}  z_k={zk}  |N(z_k)|={len(N_zk)}" + ("  (azar)" if azar else ""))
 
     if not N_zk:
         return []
@@ -220,7 +220,7 @@ def pareto_neighborhood_search(
 # medoide z_k elegido al azar es el percentil `p` de su celda (sin medoides
 # de la solución) MENOS discrepante con z_k (menor |D_mode| = |L|). La
 # partición se reconstruye globalmente con D_GE y el operador retorna TODAS las
-# candidatas evaluadas (sin filtrar por objetivos, como PNS); la aceptación (F0
+# candidatas evaluadas (sin filtrar por objetivos, como PFNS); la aceptación (F0
 # de archivo ∪ candidatas, como PLS) la realiza el NSGA-II de cada variante.
 # Si el algoritmo está estancado (DBS no aporta soluciones nuevas a Rv), el
 # vecindario se reemplaza por una muestra aleatoria de genes fuera de C y de
@@ -272,7 +272,7 @@ def discrepancy_based_search(
 ) -> list[dict]:
     """
     Discrepancy-Based Search (DBS): cada gen se asigna al medoide más cercano
-    bajo D_mode (celdas). Se elige UN medoide z_k de C al azar (como PNS);
+    bajo D_mode (celdas). Se elige UN medoide z_k de C al azar (como PFNS);
     Celda_k = genes de su celda sin los medoides de C, y su vecindario N(z_k)
     es el percentil `p` de Celda_k menos discrepante con z_k (menor |D_mode|). Cada
     candidato c ∈ N(z_k) reemplaza a z_k y la partición se reconstruye
@@ -311,7 +311,7 @@ def discrepancy_based_search(
 
     Nota de rendimiento
     --------------------
-    Igual que en PNS: las candidatas C_prime de z_k se apilan en un solo
+    Igual que en PFNS: las candidatas C_prime de z_k se apilan en un solo
     batch y se evalúan con UNA llamada a build_clusters_population + UNA
     llamada a xie_beni_population. Además, Celda_k se filtra con una máscara
     booleana (vectorizada) en vez de un list comprehension de Python.
@@ -329,7 +329,7 @@ def discrepancy_based_search(
     # Asignación de cada gen a su medoide más cercano bajo D_mode.
     labels_mode = build_clusters_population(d_mode, C[None, :])[0]
 
-    # ── Un único medoide z_k elegido al azar (como PNS / PLS) ──
+    # ── Un único medoide z_k elegido al azar (como PFNS / PLS) ──
     k = int(rng.integers(1, K + 1))
     zk = int(C[k - 1])
     celda_k = np.where((labels_mode == k) & ~es_medoide)[0]       # Celda completa, sin medoides.
@@ -384,11 +384,11 @@ def discrepancy_based_search(
     return resultado
 
 #######################################################
-# run_nsga2_PNS: NSGA-II propio que agrega Pareto-Neighborhood Search
-# (PNS) como estrategia de búsqueda local
+# run_nsga2_PFNS: NSGA-II propio que agrega Pareto-Front Neighborhood Search
+# (PFNS) como estrategia de búsqueda local
 #######################################################
 
-def run_nsga2_PNS(
+def run_nsga2_PFNS(
     ge_matrix: np.ndarray,
     bi_matrix: np.ndarray,
     n: int,
@@ -402,9 +402,9 @@ def run_nsga2_PNS(
     gens_estancamiento: int = 1,
 ) -> dict:
     """
-    NSGA-II con PNS: tras construir Rv = Pv ∪ Qv se extrae su frente no
+    NSGA-II con PFNS: tras construir Rv = Pv ∪ Qv se extrae su frente no
     dominado F0, que parte como ARCHIVO (aceptación tipo PLS). Cada solución
-    del archivo (en orden aleatorio) recibe UNA aplicación de PNS
+    del archivo (en orden aleatorio) recibe UNA aplicación de PFNS
     dentro de la generación; cada una explora el vecindario Pareto (`nF`
     frentes) de UN medoide al azar. Tras evaluar las candidatas, el nuevo
     archivo es el F0 de (archivo ∪ candidatas). Las candidatas que entran al
@@ -418,7 +418,7 @@ def run_nsga2_PNS(
     una aplicación por solución de F0 y por la cuota global (solution_encoding.OBJ_FUNCTION_CALLS
     vs max_obj_function_calls), por lo que el criterio de paro es EXACTO.
 
-    Estancamiento: la generación en que PNS no aporta soluciones nuevas a Rv
+    Estancamiento: la generación en que PFNS no aporta soluciones nuevas a Rv
     cuenta como la 1ª; al llegar a `gens_estancamiento` el vecindario pasa a ser una
     muestra aleatoria de genes fuera de C y de los nF frentes de z_k, del mismo
     tamaño que el vecindario Pareto normal (azar → más variabilidad de genes),
@@ -472,7 +472,7 @@ def run_nsga2_PNS(
         combined_objectives = np.vstack([objectives, offspring_objectives])
         combined_labels = np.vstack([labels_pop, offspring_labels])
 
-        # ── Operador PNS: ÚNICO agregado respecto a run_nsga2 ────────────────
+        # ── Operador PFNS: ÚNICO agregado respecto a run_nsga2 ────────────────
         if solution_encoding.OBJ_FUNCTION_CALLS < max_obj_function_calls:
             f0_idx = non_dominated_sort(combined_objectives)[0]
             rv_keys = {frozenset(sol.tolist()) for sol in combined_population}
@@ -523,7 +523,7 @@ def run_nsga2_PNS(
 
             # Solo soluciones REALMENTE nuevas (que no estaban en Rv).
             agregadas = [entry for key, entry in archivo.items() if key not in rv_keys]
-            # Estancamiento: PNS no varió Rv (la generación en que ocurre cuenta como la 1ª).
+            # Estancamiento: PFNS no varió Rv (la generación en que ocurre cuenta como la 1ª).
             gens_sin_cambio = 0 if agregadas else gens_sin_cambio + 1
             estancado = gens_sin_cambio >= gens_estancamiento
 
@@ -621,7 +621,7 @@ def run_nsga2_DBS(
 
     El vecindario es el percentil p MENOS discrepante con z_k y el operador
     retorna todas las candidatas evaluadas (la aceptación es la del archivo, como
-    PNS). Estancamiento: la generación en que DBS no aporta soluciones nuevas a Rv
+    PFNS). Estancamiento: la generación en que DBS no aporta soluciones nuevas a Rv
     cuenta como la 1ª; al llegar a `gens_estancamiento` el vecindario pasa a ser una
     muestra aleatoria de genes fuera de C y de N(z_k), del mismo tamaño que N(z_k),
     hasta volver a aportar.

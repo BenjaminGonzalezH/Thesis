@@ -24,14 +24,14 @@ from LS import build_neighborhood_matrix
 from nsga2 import run_nsga2
 from performance import jaccard_f0_history, jaccard_population_history
 from nsga2_variants import run_nsga2_MOPR, run_nsga2_PLS, run_nsga2_MOLS
-from nsga2_variants_bio import run_nsga2_PNS, run_nsga2_DBS, run_nsga2_MPS
+from nsga2_variants_bio import run_nsga2_PFNS, run_nsga2_DBS, run_nsga2_MPS
 
 VARIANTES = {
     "NSGA2":       run_nsga2,
     "NSGA2_PLS":   run_nsga2_PLS,
     "NSGA2_MOLS":  run_nsga2_MOLS,
     "NSGA2_DBS":   run_nsga2_DBS,
-    "NSGA2_PNS":   run_nsga2_PNS,
+    "NSGA2_PFNS":   run_nsga2_PFNS,
     "NSGA2_MPS":   run_nsga2_MPS,
     "NSGA2_MOPR":  run_nsga2_MOPR,
 }
@@ -76,7 +76,7 @@ def kwargs_variante(variante: str, cfg: dict, ds: dict, seed: int, k: int, max_c
         kw["m_v_matrix"]        = m_v
         kw["neighborhood"]      = radio
         kw["mols_local_budget"] = cfg["mols_local_budget"]
-    elif variante == "NSGA2_PNS":
+    elif variante == "NSGA2_PFNS":
         kw["nF"]               = cfg["nF"]
     elif variante == "NSGA2_DBS":
         kw["mode"]             = cfg["mode"]

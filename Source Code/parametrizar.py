@@ -32,7 +32,7 @@ from solution_encoding import load_distance_matrix
 from LS import build_neighborhood_matrix
 from nsga2 import run_nsga2
 from nsga2_variants import run_nsga2_MOPR, run_nsga2_PLS, run_nsga2_MOLS
-from nsga2_variants_bio import run_nsga2_PNS, run_nsga2_DBS, run_nsga2_MPS, DBS_MODES
+from nsga2_variants_bio import run_nsga2_PFNS, run_nsga2_DBS, run_nsga2_MPS, DBS_MODES
 
 ############################
 # Constantes del experimento (según la tabla de parametrización)
@@ -50,7 +50,7 @@ FUNCIONES_OPTUNA = {
     "NSGA2_PLS":    run_nsga2_PLS,
     "NSGA2_MOLS":   run_nsga2_MOLS,
     "NSGA2_DBS":    run_nsga2_DBS,
-    "NSGA2_PNS":    run_nsga2_PNS,
+    "NSGA2_PFNS":    run_nsga2_PFNS,
     "NSGA2_MPS":    run_nsga2_MPS,
     "NSGA2_MOPR":   run_nsga2_MOPR,
 }
@@ -107,7 +107,7 @@ def _sugerir_configuracion(trial: optuna.Trial, variante: str) -> dict:
         cfg["mode"]                  = trial.suggest_categorical("mode", list(MOLS_MODES))
         cfg["mols_local_budget"]     = trial.suggest_int("mols_local_budget", 1000, 10000, step=100)
         cfg["neighborhood_pct"]      = trial.suggest_int("neighborhood_pct", 10, 35)
-    elif variante == "NSGA2_PNS":
+    elif variante == "NSGA2_PFNS":
         cfg["nF"]                   = trial.suggest_int("nF", 1, 5)
     elif variante == "NSGA2_DBS":
         cfg["mode"]                 = trial.suggest_categorical("mode", list(DBS_MODES))
@@ -134,7 +134,7 @@ def _kwargs_variante(variante: str, cfg: dict, ds: dict, seed: int, max_calls: i
         kw["m_v_matrix"]        = ds["m_v"][cfg["M_v"]]
         kw["neighborhood"]      = ds["neighborhood"][cfg["M_v"]][cfg["neighborhood_pct"]]
         kw["mols_local_budget"] = cfg["mols_local_budget"]
-    elif variante == "NSGA2_PNS":
+    elif variante == "NSGA2_PFNS":
         kw["nF"]               = cfg["nF"]
     elif variante == "NSGA2_DBS":
         kw["mode"]             = cfg["mode"]

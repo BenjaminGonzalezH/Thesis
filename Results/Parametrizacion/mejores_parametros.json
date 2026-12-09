@@ -39,7 +39,7 @@
       "p_pct": 19
     }
   },
-  "NSGA2_PNS": {
+  "NSGA2_PFNS": {
     "hv_f1": 249466.77937212738,
     "parametros": {
       "pop_size": 205,

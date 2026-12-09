@@ -2,4 +2,4 @@
 *.gaf
 *.tsv
 *stable_id_event.txt
-*.npz
+Datasets/Matrices/*.npz
