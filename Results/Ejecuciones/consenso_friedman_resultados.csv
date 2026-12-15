@@ -2,9 +2,9 @@ metrica,dataset,n_bloques,k,prueba_global,estadistico,p_valor,significativo,mejo
 Jaccard (consenso),B1,31,7,Friedman,134.30875576036874,1.5895538958635825e-26,True,NSGA2_MOLS
 Jaccard (consenso),B2,31,7,Friedman,151.53456221198167,3.6650838723368675e-30,True,NSGA2_MOLS
 Jaccard (consenso),B3,31,7,Friedman,88.45161290322585,6.352303250239317e-17,True,NSGA2_MOLS
-Jaccard ponderado Wang (consenso),B1,31,7,Friedman,137.08755760368672,4.1246914016518575e-27,True,NSGA2_MOLS
-Jaccard ponderado Wang (consenso),B2,31,7,Friedman,152.62672811059917,2.1531728327441803e-30,True,NSGA2_MOLS
-Jaccard ponderado Wang (consenso),B3,31,7,Friedman,86.32258064516134,1.7561674645654738e-16,True,NSGA2_MOPR
+Jaccard ponderado Wang (consenso),B1,31,7,Friedman,134.9308755760369,1.1752711410380457e-26,True,NSGA2_MOLS
+Jaccard ponderado Wang (consenso),B2,31,7,Friedman,152.9032258064517,1.881870402005126e-30,True,NSGA2_MOLS
+Jaccard ponderado Wang (consenso),B3,31,7,Friedman,89.87557603686639,3.21575199973359e-17,True,NSGA2_MOPR
 qscore GO:BP (max),B1,31,7,Friedman,70.09216589861751,3.9147122206308796e-13,True,NSGA2_DBS
 qscore GO:BP (max),B2,31,7,Friedman,74.69394812680123,4.437544199141821e-14,True,NSGA2_DBS
 qscore GO:BP (max),B3,31,7,Friedman,33.27649769585253,9.276304470008591e-06,True,NSGA2_PFNS
